@@ -1,7 +1,7 @@
 
 import ecomerce_image from '../../assets/project/image.png';
 import portfolio_image  from '../../assets/project/image copy.png';
-import ecommerce_image_3 from '../../assets/project/image3.png'
+import ecommerce_image_3 from '../../assets/project/image_3.png';
 
 
 

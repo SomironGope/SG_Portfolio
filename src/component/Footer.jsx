@@ -10,7 +10,7 @@ function Footer() {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, delay: 0.1 }}
       viewport={{ once: true }}
-      className="rounded-t-xl bg-[#03045e] px-4 py-10 text-white"
+      className="rounded-t-xl bg-[#03032d] px-4 py-10 text-white"
     >
       <div className="mx-auto max-w-6xl text-center">
         {/* Name and Role */}

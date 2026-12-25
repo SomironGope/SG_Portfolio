@@ -1,91 +1,175 @@
 
+import { useState, useEffect } from "react";
 import { CiMenuFries } from "react-icons/ci";
-import { useState } from 'react';
-// import AnchorLink from 'react-anchor-link-smooth-scroll';
+
+const navLinks = [
+  { name: "HOME", id: "home" },
+  { name: "ABOUT", id: "about" },
+  { name: "SKILLS", id: "skills" },
+  { name: "PROJECTS", id: "projects" },
+  { name: "CONTACT", id: "contact" },
+];
 
 function Navbar() {
-
   const [showMenu, setShowMenu] = useState(false);
-  const [activeLink, setActiveLink] = useState ('home');
-  
+  const [activeLink, setActiveLink] = useState("home");
+
+  // Detect active section while scrolling
+  useEffect(() => {
+    const sections = document.querySelectorAll("section[id]");
+
+    const updateActiveSection = () => {
+      const activationPoint = window.scrollY + window.innerHeight * 0.35;
+
+      let currentSection = sections[0]?.id || "home";
+
+      sections.forEach((section) => {
+        if (section.offsetTop <= activationPoint) {
+          currentSection = section.id;
+        }
+      });
+
+      // Ensure the last section becomes active near the page bottom
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 5
+      ) {
+        currentSection = sections[sections.length - 1]?.id || currentSection;
+      }
+
+      setActiveLink(currentSection);
+    };
+
+    updateActiveSection();
+
+    window.addEventListener("scroll", updateActiveSection, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, []);
+
+  // Close mobile menu when switching to desktop
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 640) {
+        setShowMenu(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const handleNavigation = (id) => {
+    setActiveLink(id);
+    setShowMenu(false);
+  };
 
   return (
+    <header className="relative z-50 w-full bg-[#03045e] shadow-lg">
+      <nav className="flex items-center justify-between px-4 py-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] xl:px-[12vw]">
 
-    // ------------------------------NabbarContainer------------------------------
+        {/* Logo */}
+        <a
+          href="#home"
+          onClick={() => handleNavigation("home")}
+          className="rounded-full border border-[#190dbc] bg-linear-to-r from-orange-500 to-purple-600 px-3 py-1.5 text-xl font-bold text-[#03045e] transition-transform duration-300 hover:scale-105 md:text-2xl"
+        >
+          SG
+        </a>
 
-    <header className=' bg-[#03045e] relative flex p-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] xl:px-[12vw] items-center justify-between '>
-       {/* -------------------------Logo-------------------------- */}
-       <div>
-               <a href = '#home' className='bg-linear-to-r from-orange-500 to-purple-600 text-xl md:text-2xl py-1.5 px-2 font-bold text-[#03045e]  rounded-full border border-[#190dbc]'>
-          SG</a>
-       </div>
-       
-      
-      
+        {/* Desktop Navigation */}
+        <ul className="hidden items-center gap-7 sm:flex lg:gap-9">
+          {navLinks.map((link) => (
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                onClick={() => handleNavigation(link.id)}
+                aria-current={activeLink === link.id ? "location" : undefined}
+                className={`relative py-2 text-sm font-semibold tracking-wider transition-colors duration-300 ${
+                  activeLink === link.id
+                    ? "text-[#faa307]"
+                    : "text-white hover:text-[#faa307]"
+                }`}
+              >
+                {link.name}
 
-        {/* ------------------------------------Large Screen Menu------------------------------- */}
-        <div className = ''>
-          <ul className = ' gap-3 text-sm font-medium text-white hidden sm:flex tracking-wider leading-3'>
-           <li>
-            <a onClick = {() => setActiveLink ('home')} href = '#home' className= {activeLink === 'home' ? 'text-[#ff6b6b]' : ''} ><p>HOME</p></a>
-           </li>
-             <li>
-            <a  onClick = {() => setActiveLink ('about')} href = '#about' className = {activeLink === 'about' ? 'text-[#ff6b6b]' : ''}><p>ABOUT</p></a>
-           </li>
-            <li>
-            <a  onClick = {() => setActiveLink ('skills')} href = '#skills' className = {activeLink === 'skills' ? 'text-[#ff6b6b]' : ''}><p>SKILLS</p></a>
-           </li>
-           <li>
-            <a  onClick = {() => setActiveLink ('portfolio')} href  = '#projects' className = {activeLink === 'portfolio' ? 'text-[#ff6b6b]' : ''}><p>PROJECTS</p></a>
-           </li>
-           <li>
-            <a  onClick = {() => setActiveLink ('contact')} href  = '#contact' className = {activeLink === 'contact' ? 'text-[#ff6b6b]' : ''} ><p>CONTACT</p></a>
-           </li> 
+                {/* Active underline */}
+                <span
+                  className={`absolute bottom-0 left-0 h-0.5 rounded-full bg-[#faa307] transition-all duration-300 ${
+                    activeLink === link.id ? "w-full" : "w-0"
+                  }`}
+                />
+              </a>
+            </li>
+          ))}
         </ul>
-        </div>
-   
-       <a href="#contact" onClick={() => setActiveLink ('contact')} className=" hidden sm:block bg-linear-to-r from-orange-500 to-purple-600 py-2 px-3 rounded-md text-[#222]
 
-        hover:transition-all hover:duration-500 hover:ease-in-out 
-        font-semibold cursor-pointer hover:bg-linear-to-r hover:from-pink-500 hover:to-sky-600 hover:text-white hover:scale-110">
-  Contact with me
-</a>
+        {/* Desktop Contact Button */}
+        <a
+          href="#contact"
+          onClick={() => handleNavigation("contact")}
+          className="hidden rounded-md bg-linear-to-r from-orange-500 to-purple-600 px-4 py-2 text-sm font-semibold text-[#03045e] transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-orange-500/20 sm:block"
+        >
+          Contact Me
+        </a>
 
-{/* ----------------------Small Screen Menu------------------------ */}
+        {/* Mobile Menu Toggle */}
+        <button
+          type="button"
+          onClick={() => setShowMenu((prev) => !prev)}
+          aria-label={showMenu ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={showMenu}
+          className="flex h-10 w-10 items-center justify-center rounded-md border border-white/20 text-white transition-colors duration-300 hover:bg-white/10 sm:hidden"
+        >
+          {showMenu ? (
+            <span className="text-2xl leading-none">×</span>
+          ) : (
+            <CiMenuFries className="h-6 w-6" />
+          )}
+        </button>
+      </nav>
 
-{showMenu ? <button onClick = {() => setShowMenu (false)} className = 'w-5 h-5 sm:hidden cursor-pointer transition-transform hover:scale-110'> ✕ </button> :
-   <CiMenuFries onClick = {()=> setShowMenu(true)} className =' sm:hidden w-5 h-5 font-extrabold cursor-pointer hover:transform hover:scale-110' />
-  }
-   
-   {/* -----------------------Small Screen Links---------------- */}
-  <>
-         <ul className = {`w-full h-screen z-50 bg-linear-to-b from-pink-500/95 to-purple-600/95 backdrop-blur-lg text-md font-medium tracking-widest flex flex-col overflow-hidden absolute top-15 right-0  py-2 text-center gap-4 transition-transform duration-300  ${showMenu ? 'translate-x-0' : 'translate-x-full'}`}>
-    <li onClick = {() => setShowMenu (false)} className='hover:bg-[#dee2e6] hover:text-[#03045e] hover:transition-all duration-300 py-2 rounded-sm cursor-pointer'>
-       <a href = '#home'><p>HOME</p></a>
-    </li>
-      <li onClick = {() => setShowMenu (false)} className='hover:bg-[#dee2e6] hover:text-[#03045e] hover:transition-all duration-300 py-2 rounded-sm cursor-pointer'>
-       <a href = '#about'><p>ABOUT</p></a>
+      {/* Mobile Navigation */}
+      <div
+        className={`absolute left-0 top-full w-full overflow-hidden border-t border-white/10 bg-[#03045e]/98 shadow-xl backdrop-blur-lg transition-all duration-300 ease-in-out sm:hidden ${
+          showMenu
+            ? "visible max-h-105 opacity-100"
+            : "invisible max-h-0 opacity-0"
+        }`}
+      >
+        <ul className="flex flex-col px-5 py-3">
+          {navLinks.map((link) => (
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                onClick={() => handleNavigation(link.id)}
+                aria-current={activeLink === link.id ? "location" : undefined}
+                className={`flex items-center justify-between border-b border-white/10 px-3 py-4 rounded-md text-sm font-semibold tracking-wider transition-all duration-300 ${
+                  activeLink === link.id
+                    ? "bg-white/5 text-[#faa307]"
+                    : "text-white hover:bg-white/5 hover:text-[#faa307]"
+                }`}
+              >
+                {link.name}
 
-
-     </li>
-      <li onClick = {() => setShowMenu (false)} className='hover:bg-[#dee2e6] hover:text-[#03045e] hover:transition-all duration-300 py-2 rounded-sm cursor-pointer'>
-       <a href = '#skills'><p>SKILLS</p></a>
-    </li>
-
-    <li onClick = {() => setShowMenu (false)} className='hover:bg-[#dee2e6] hover:text-[#03045e] hover:transition-all duration-300 py-2 rounded-sm cursor-pointer'>
-       <a href = '#projects'><p>PROJECTS</p></a>
-    </li>
-       <li onClick = {() => setShowMenu (false)} className='hover:bg-[#dee2e6] hover:text-[#03045e] hover:transition-all duration-300 py-2 rounded-sm cursor-pointer'>
-       <a href = '#contact'><p>CONTACT</p></a>
-    </li>
-  
-    
-
-   </ul>
-  </>
- 
-</header>
-  )
+                {activeLink === link.id && (
+                  <span className="h-2 w-2 rounded-full bg-[#faa307]" />
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
+  );
 }
 
 export default Navbar;

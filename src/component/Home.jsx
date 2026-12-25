@@ -3,9 +3,9 @@ import Hero from './Hero';
 
 function Home() {
   return (
-    <div id='home'>
+    <section id="home">
        <Hero />
-    </div>
+    </section>
   )
 }
 

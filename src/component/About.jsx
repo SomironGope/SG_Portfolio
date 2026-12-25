@@ -3,7 +3,7 @@ import profile from "../assets/somiron.jpeg";
 
 function About() {
   return (
-    <motion.div
+    <motion.section
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.2 }}
@@ -25,7 +25,7 @@ function About() {
         </div>
         <div className="py-2">
           <div className="leading-8">
-            <p>
+            <div>
               <h3 className="text-center text-4xl font-bold sm:text-5xl">
           Hi, I'm{' '}
           <span className="bg-linear-to-r from-orange-500 to-purple-500 bg-clip-text text-transparent">
@@ -47,11 +47,11 @@ function About() {
               technologies, and turning ideas into functional web applications.
               My goal is to help businesses and individuals build reliable,
               scalable, and engaging digital experiences.
-            </p>
+            </div>
           </div>
         </div>
       </div>
-    </motion.div>
+    </motion.section>
   );
 }
 

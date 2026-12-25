@@ -21,7 +21,7 @@ function Projects() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {projectImage.map((project, index) => (
           <motion.article
-            key={project.title || index}
+            key={index}
             whileHover={{ y: -5 }}
             transition={{ duration: 0.2 }}
             className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-700 bg-slate-900/50 shadow-lg shadow-purple-500/5 transition-colors duration-300 hover:border-purple-500/50 hover:shadow-purple-500/10"

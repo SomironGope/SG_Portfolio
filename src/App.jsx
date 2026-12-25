@@ -16,8 +16,10 @@ function App() {
   return (
     
     <div className='min-h-screen text-white overflow-hidden'>
-        
-           <Navbar  />
+        <div className='w-full fixed z-50'>
+         <Navbar  />
+        </div>
+           
            <main className = 'p-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] xl:px-[12vw]'>
            <Home />
            <About />  
